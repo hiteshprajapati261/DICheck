@@ -1,0 +1,61 @@
+﻿@model PractilePreparation.Domain.Entity.Order
+
+@{
+    ViewData["Title"] = "Add Order";
+}
+
+<h2>Add Order</h2>
+
+@using (Html.BeginForm("AddOrder", "Order", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.Id)
+    <div class="form-group">
+        <label>Order Number</label><span class="aesteric">*</span>
+        @Html.TextBoxFor(m => m.OrderNumber, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.OrderNumber, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Order Date</label><span>*</span>
+        @Html.TextBoxFor(m => m.OrderDate, new { @class = "form-control", type = "datetime" })
+        @Html.ValidationMessageFor(m => m.OrderDate, "", new { @class = "text-danger" })
+    </div>
+
+
+    <button type="button" id="btnAddProduct" class="btn btn-primary">
+        Add Product
+    </button>
+
+    <div id="productList">
+        @foreach (var product in Model.OrderDetails)
+        {
+            Html.RenderPartial("_OrderProduct", product);
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Cancel</a>
+}
+
+
+@section scripts
+{
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#btnAddProduct').click(function () {               
+                $.ajax({
+                    url: '/Order/GetProducts',
+                    type: "POST",
+                    async: true,
+                    success: function (data) {
+                        $("#productList").append(data);
+                    },
+                    error: function (xhr) {
+                        alert('error');
+                    }
+                });
+            });
+        });
+    </script>
+}

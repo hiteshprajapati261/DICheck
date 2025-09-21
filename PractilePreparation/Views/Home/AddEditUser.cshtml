@@ -1,0 +1,49 @@
+﻿@using PractilePreparation.Domain.Entity
+@model User
+
+@{
+    ViewData["Title"] = "Add/Edit User";
+}
+
+<h2>Add User</h2>
+
+@using (Html.BeginForm("AddEditUser", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.Id)
+    <div class="form-group">
+        <label>Name</label><span class="aesteric">*</span>
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Email</label><span>*</span>
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Mobile</label><span>*</span>
+        @Html.TextBoxFor(m => m.Mobile, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Mobile, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Address</label><span>*</span>
+        @Html.TextAreaFor(m => m.Address, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Department</label><span>*</span>
+        @Html.DropDownListFor(m => m.DepartmentId, (SelectList)ViewBag.DepartmentLists, "-- Select Department --", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DepartmentId, "", new { @class = "text-danger" })
+    </div>
+    <br/>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Cancel</a>
+}
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PractilePreparation.Domain\PractilePreparation.Domain.csproj" />
+    <ProjectReference Include="..\PractilePreparation.Repositoy\PractilePreparation.Repositoy.csproj" />
+  </ItemGroup>
+
+</Project>

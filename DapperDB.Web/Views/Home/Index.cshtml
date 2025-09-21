@@ -1,0 +1,86 @@
+﻿@model List<DapperDB.Domain.Models.EventModel>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h2>Event List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Venue</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Price</th>
+            <th>Remaining</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Venue</td>
+                <td>@item.StartDate.ToString("dd-MMM-yyyy HH:mm")</td>
+                <td>@item.EndData.ToString("dd-MMM-yyyy HH:mm")</td>
+                <td>@item.Price</td>
+                <td>@item.RemainingCount</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">View</a>
+                    <a asp-action="AddMember" asp-controller="EventMember" asp-route-id="@item.Id" class="btn btn-info btn-sm">Add Member</a>
+                    <a href="javascript:void(0);" onclick="AddMember(@item.Id);">Add Member Popup</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-body" id="modalContent">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+
+        $("#registerModal").on("submit", "#formAddRegistration", function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: '@Url.Action("AddRegistration", "Home")',
+                type: 'POST',
+                data: $(this).serialize(),
+                success: function (res) {
+                    if (res.success) {
+                        $("#registerModal").modal("hide");
+                        location.reload();
+                    } 
+                    // else {
+                    //     $("#modalContent").html(res);
+                    // }
+                }
+            });
+        });
+
+        function AddMember(eventId) {
+            $.ajax({
+                url: '@Url.Action("AddRegistration", "Home")',
+                type: 'GET',
+                data: { eventId: eventId },
+                success: function (data) {
+                    $("#modalContent").html(data);
+                    $("#registerModal").modal("show");
+                },
+                error: function () {
+                    //$('#searchResults').html('<p class="text-danger">Error occurred.</p>');
+                }
+            });
+        }
+    </script>
+}

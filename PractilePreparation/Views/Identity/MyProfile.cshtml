@@ -1,0 +1,22 @@
+﻿@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "My Profile";
+    var userName = User.Identity?.Name;
+    var email = User.FindFirst(ClaimTypes.Email)?.Value;
+}
+
+<div class="container mt-5">
+    <h2>My Profile</h2>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@userName</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@email</dd>
+    </dl>
+
+    <a href="/Identity/Logout" class="btn btn-danger">Logout</a>
+</div>

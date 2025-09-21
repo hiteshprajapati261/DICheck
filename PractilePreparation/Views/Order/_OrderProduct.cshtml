@@ -1,0 +1,27 @@
+﻿@model PractilePreparation.Domain.Entity.OrderDetail
+@using HtmlHelpers.BeginCollectionItemCore
+
+@using (Html.BeginCollectionItem("OrderDetails"))
+{
+    <div class="row">
+        <div class="col-sm-3">
+            <!-- text input -->
+            <div class="form-group">
+                <label><span style="color:red;">*</span>Product Category</label>
+                @* 
+                @Html.DropDownListFor(m => m.ProductId, (IEnumerable<SelectListItem>)ViewBag.DepartmentLists, "-- Select Department --", new { @class = "form-control" }) *@
+                
+                @Html.DropDownListFor(m => m.ProductId,
+                new List<SelectListItem>
+                        {
+                        new SelectListItem { Value = "1", Text = "IT" },
+                        new SelectListItem { Value = "2", Text = "HR" },
+                        new SelectListItem { Value = "3", Text = "Finance" }
+                        },
+                        "-- Select Department --",
+                        new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.ProductId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+}

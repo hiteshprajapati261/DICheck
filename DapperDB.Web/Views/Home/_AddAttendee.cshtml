@@ -1,0 +1,19 @@
+﻿@model DapperDB.Domain.Entity.Registration
+
+
+@using (Html.BeginForm("formAddRegistration", "Home", FormMethod.Post, new { id = "formAddRegistration" }))
+{
+    @Html.HiddenFor(m => m.EventId)
+    <div class="mb-3">
+        <label>Name</label>
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        <label>TotalSeat</label>
+        @Html.TextBoxFor(m => m.TotalSeat, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.TotalSeat, "", new { @class = "text-danger" })
+    </div>
+    <button name="btnAddRegistration" id="btnAddRegistration" class="btn btn-primary legitRipple">Save</button>    
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-hidden="true">Cancel</button>
+}
